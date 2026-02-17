@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Square Formula Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>(a + b)² Visualizer</h1>
+            <p>Interactive Geometric Proof</p>
+        </header>
+
+        <div class="controls-card">
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="input-a">a</label>
+                    <input type="number" id="input-a" min="1" value="4">
+                </div>
+                <span class="operator">+</span>
+                <div class="input-group">
+                    <label for="input-b">b</label>
+                    <input type="number" id="input-b" min="1" value="2">
+                </div>
+            </div>
+
+            <button id="visualize-btn">
+                Visualize
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 3L19 12L5 21V3Z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="visualization-scroll-container">
+            <div class="stages-wrapper">
+                <!-- Stage 1 -->
+                <div class="stage">
+                    <div class="stage-label">1. Squares</div>
+                    <div id="stage-1" class="canvas"></div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="stage">
+                    <div class="stage-label">2. Rectangles</div>
+                    <div id="stage-2" class="canvas"></div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="stage">
+                    <div class="stage-label">3. Complete</div>
+                    <div id="stage-3" class="canvas"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="formula-display" class="formula-card">
+            <!-- Dynamic formula -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            // Register a dummy service worker or just leave it for potential PWA install
+            // For a simple static app, manifest is often enough for "Add to Home Screen"
+            // but a service worker makes it work offline.
+            // We'll skip complex SW logic for now to keep it simple and file-based.
+        }
+    </script>
+</body>
+
+</html>
